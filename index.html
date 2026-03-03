@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>班文杰 | 广播电视学个人作品集</title>
+  <!-- Tailwind CSS v3 CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#EC4899',
+            primaryLight: '#F472B6',
+            primarySoft: '#FBCFE8',
+            peach: '#FB7185',
+            bgLight: '#FDF2F8',
+            bgMid: '#FCE7F3',
+            bgPink: '#FBCFE8',
+            textMain: '#4A044E',
+            textSub: '#831843',
+          },
+          boxShadow: {
+            'pink': '0 4px 14px rgba(236, 72, 153, 0.25)',
+            'pink-lg': '0 10px 40px rgba(236, 72, 153, 0.2), 0 4px 14px rgba(236, 72, 153, 0.15)',
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- 花哨字体：霞鹜文楷 / ZCOOL KuaiLe -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+</head>
+<body class="bg-pink-gradient text-textMain antialiased overflow-x-hidden">
+  <!-- 装饰性浮动形状 + 小心心（可爱风） -->
+  <div class="floating-shapes" aria-hidden="true">
+    <span class="shape shape-1"></span>
+    <span class="shape shape-2"></span>
+    <span class="shape shape-3"></span>
+    <span class="shape shape-4"></span>
+    <span class="shape shape-5"></span>
+    <span class="heart-float heart-1">♥</span>
+    <span class="heart-float heart-2">♥</span>
+    <span class="heart-float heart-3">♥</span>
+    <span class="sparkle sparkle-1">✦</span>
+    <span class="sparkle sparkle-2">✦</span>
+    <span class="sparkle sparkle-3">✦</span>
+  </div>
+
+  <!-- ========== 1. 顶部导航栏（固定） ========== -->
+  <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <a href="index.html" class="nav-brand text-primary font-bold text-lg md:text-xl hover:scale-105 transition-transform nav-font-fancy">您好，很高兴您的到来</a>
+        <!-- 桌面端导航（带图标） -->
+        <ul class="hidden md:flex items-center gap-1 flex-wrap justify-end">
+          <li><a href="index.html#hero" class="nav-link px-3 py-2 rounded-full text-textMain hover:text-primary hover:bg-primarySoft transition-all inline-flex items-center gap-1.5"><span>🏠</span><span class="nav-font-fancy">个人主页</span></a></li>
+          <li class="nav-dropdown relative">
+            <button type="button" id="nav-exp-dropdown" class="nav-link px-3 py-2 rounded-full text-textMain hover:text-primary hover:bg-primarySoft transition-all inline-flex items-center gap-1.5" aria-expanded="false" aria-haspopup="true"><span>📚</span><span class="nav-font-fancy">个人经历</span><svg class="w-4 h-4 ml-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+            <ul id="nav-exp-menu" class="nav-dropdown-menu absolute top-full left-0 mt-1 py-2 bg-white rounded-2xl border-2 border-primary/20 shadow-pink-lg min-w-[180px] z-50 hidden">
+              <li><a href="education.html" class="block px-4 py-2.5 text-textMain hover:bg-primarySoft hover:text-primary rounded-xl mx-1 text-sm">🎓 教育背景</a></li>
+              <li><a href="internship-exp.html" class="block px-4 py-2.5 text-textMain hover:bg-primarySoft hover:text-primary rounded-xl mx-1 text-sm">💼 实习经历</a></li>
+              <li><a href="campus.html" class="block px-4 py-2.5 text-textMain hover:bg-primarySoft hover:text-primary rounded-xl mx-1 text-sm">🌟 校园经历</a></li>
+            </ul>
+          </li>
+          <li><a href="index.html#competition" class="nav-link px-3 py-2 rounded-full text-textMain hover:text-primary hover:bg-primarySoft transition-all inline-flex items-center gap-1.5"><span>🏆</span><span class="nav-font-fancy">竞赛作品</span></a></li>
+          <li><a href="index.html#internship" class="nav-link px-3 py-2 rounded-full text-textMain hover:text-primary hover:bg-primarySoft transition-all inline-flex items-center gap-1.5"><span>🎬</span><span class="nav-font-fancy">实习作品</span></a></li>
+          <li><a href="index.html#others" class="nav-link px-3 py-2 rounded-full text-textMain hover:text-primary hover:bg-primarySoft transition-all inline-flex items-center gap-1.5"><span>📷</span><span class="nav-font-fancy">其他作品</span></a></li>
+        </ul>
+        <!-- 移动端汉堡菜单（粉色图标） -->
+        <button id="menu-toggle" class="menu-btn md:hidden w-12 h-12 flex items-center justify-center text-primary rounded-2xl hover:bg-primarySoft transition min-w-[48px] min-h-[48px]" aria-label="打开菜单">
+          <svg id="menu-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <!-- 移动端展开的垂直导航（带图标） -->
+      <div id="mobile-nav" class="hidden md:hidden absolute top-full left-0 right-0 bg-bgLight/95 backdrop-blur border-t border-primarySoft shadow-xl rounded-b-2xl overflow-hidden">
+        <ul class="py-4 px-4 space-y-1">
+          <li><a href="index.html#hero" class="mobile-nav-link block py-3 px-4 rounded-2xl text-textMain hover:bg-primarySoft hover:text-primary min-h-[48px] flex items-center gap-2 transition">🏠 个人主页</a></li>
+          <li class="pt-2"><span class="block py-2 px-4 text-textSub text-sm font-medium">📚 个人经历</span></li>
+          <li><a href="education.html" class="mobile-nav-link block py-2.5 pl-8 pr-4 rounded-2xl text-textMain hover:bg-primarySoft hover:text-primary min-h-[44px] flex items-center gap-2 transition">🎓 教育背景</a></li>
+          <li><a href="internship-exp.html" class="mobile-nav-link block py-2.5 pl-8 pr-4 rounded-2xl text-textMain hover:bg-primarySoft hover:text-primary min-h-[44px] flex items-center gap-2 transition">💼 实习经历</a></li>
+          <li><a href="campus.html" class="mobile-nav-link block py-2.5 pl-8 pr-4 rounded-2xl text-textMain hover:bg-primarySoft hover:text-primary min-h-[44px] flex items-center gap-2 transition">🌟 校园经历</a></li>
+          <li><a href="index.html#competition" class="mobile-nav-link block py-3 px-4 rounded-2xl text-textMain hover:bg-primarySoft hover:text-primary min-h-[48px] flex items-center gap-2 transition">🏆 竞赛作品</a></li>
+          <li><a href="index.html#internship" class="mobile-nav-link block py-3 px-4 rounded-2xl text-textMain hover:bg-primarySoft hover:text-primary min-h-[48px] flex items-center gap-2 transition">🎬 实习作品</a></li>
+          <li><a href="index.html#others" class="mobile-nav-link block py-3 px-4 rounded-2xl text-textMain hover:bg-primarySoft hover:text-primary min-h-[48px] flex items-center gap-2 transition">📷 其他作品</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ========== 2. 英雄区（个人主页首屏） ========== -->
+    <section id="hero" class="hero-section relative min-h-screen flex items-center pt-16 overflow-hidden">
+      <div class="hero-bg-pattern"></div>
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-12 md:py-16 relative z-10">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-12">
+          <!-- 左侧文字 -->
+          <div class="flex-1 text-center md:text-left">
+            <div class="flex items-center justify-center md:justify-start gap-2 mb-4">
+              <span class="sparkle-icon sparkle-left">✦</span>
+              <h1 class="hero-title text-4xl sm:text-5xl lg:text-6xl font-bold text-primary drop-shadow-sm hero-name">班文杰</h1>
+              <span class="sparkle-icon sparkle-right">✦</span>
+            </div>
+            <p class="text-textSub text-base sm:text-lg leading-relaxed mb-4 max-w-xl font-medium">
+              安徽大学广播电视学 | 中共预备党员
+            </p>
+            <p class="text-textMain text-sm sm:text-base flex flex-wrap items-center justify-center md:justify-start gap-x-4 gap-y-1">
+              <a href="tel:18792108696" class="link-pink hover:underline font-medium inline-flex items-center gap-1.5 icon-hover-bounce">18792108696</a>
+              <span class="text-primary/50 hidden sm:inline">·</span>
+              <a href="mailto:b2154924854@163.com" class="link-pink hover:underline font-medium inline-flex items-center gap-1.5 icon-hover-bounce">b2154924854@163.com</a>
+            </p>
+            <div class="mt-6 space-y-3 text-left max-w-xl">
+              <p class="text-textSub text-sm flex items-start gap-2">
+                <span class="hero-capability-icon text-lg flex-shrink-0" aria-hidden="true">📷</span>
+                <span><strong class="text-textMain">专业能力</strong>——摄影摄像，后期制作，市场活动执行</span>
+              </p>
+              <p class="text-textSub text-sm flex items-start gap-2">
+                <span class="hero-capability-icon text-lg flex-shrink-0" aria-hidden="true">✨</span>
+                <span><strong class="text-textMain">综合素质</strong>——多边形选手，团队合作经验丰富，细心严谨</span>
+              </p>
+            </div>
+          </div>
+          <!-- 右侧：证件照（图5 替换为 avatar.png） -->
+          <div class="avatar-wrap flex-shrink-0 relative">
+            <img src="assets/images/avatar.png" alt="班文杰" class="hero-avatar w-40 h-40 sm:w-48 sm:h-48 lg:w-56 lg:h-56 rounded-[2rem] object-cover border-4 border-primary/30 shadow-pink object-top"
+                 onerror="this.src='assets/images/avatar.jpg'; this.onerror=null;">
+          </div>
+        </div>
+        <!-- 向下滚动提示箭头 -->
+        <div class="mt-16 md:mt-20 flex justify-center">
+          <a href="#experience" class="scroll-hint btn-bounce inline-flex flex-col items-center text-primary font-medium" aria-label="向下滚动">
+            <span class="text-sm text-textSub mb-1">向下滚动</span>
+            <svg class="w-10 h-10 arrow-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 3. 个人经历板块（3 个独立页面入口） ========== -->
+    <section id="experience" class="section-pink py-16 md:py-20 scroll-mt-20 relative">
+      <!-- cutout1：镜像、右下角、不挡文字 + 动态可爱装饰 -->
+      <div class="experience-cutout-wrap cutout-deco-wrap hidden lg:block">
+        <span class="cutout-deco cutout-deco-1" aria-hidden="true">✦</span>
+        <span class="cutout-deco cutout-deco-2" aria-hidden="true">♥</span>
+        <span class="cutout-deco cutout-deco-3" aria-hidden="true">✦</span>
+        <img src="assets/images/cutout-1.png" alt="" class="experience-cutout-img section-cutout" onerror="this.style.display='none'">
+      </div>
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="section-title text-2xl sm:text-3xl font-bold text-primary text-center mb-2 inline-flex items-center justify-center gap-2">
+          <span class="section-icon icon-bounce">📚</span>
+          个人经历
+        </h2>
+        <div class="section-line mx-auto mb-12 md:mb-16"></div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <a href="education.html" class="experience-card card-hover bg-white rounded-3xl border-2 border-primary/30 p-6 shadow-pink hover:border-primary hover:shadow-pink-lg transition-all duration-300 block text-left">
+            <h3 class="text-lg font-bold text-primary mb-4 inline-flex items-center gap-2">
+              <span class="card-icon">🎓</span>教育背景
+            </h3>
+            <p class="text-textMain font-medium mb-1">安徽大学 新闻传播学院</p>
+            <p class="text-textSub text-sm mb-3">2022级 广播电视学 本科 · 2022.09—2026.06</p>
+            <p class="text-textSub text-sm mb-2">相关课程：传播学理论、新闻采访与写作、广告策划与创意、电视非线性编辑、图片摄影创作、电视摄像、新闻学概论等。</p>
+            <p class="text-primary text-sm font-medium mt-3">点击进入详情 →</p>
+          </a>
+          <a href="internship-exp.html" class="experience-card card-hover bg-white rounded-3xl border-2 border-primary/30 p-6 shadow-pink hover:border-primary hover:shadow-pink-lg transition-all duration-300 block text-left">
+            <h3 class="text-lg font-bold text-primary mb-4 inline-flex items-center gap-2">
+              <span class="card-icon">💼</span>实习经历
+            </h3>
+            <p class="text-textMain font-medium mb-1">农夫山泉股份有限公司 安徽大区市场部</p>
+            <p class="text-textSub text-sm mb-3">实习生 · 2024.06—2024.09</p>
+            <p class="text-textSub text-sm space-y-1">
+              <span class="block">短视频运营、摄影摄像、策略执行监控、跨部门沟通；</span>
+              <span class="block">监测数据 3w+ 条，建设性文档 10+ 篇；</span>
+              <span class="block">「东方树叶万能配」系列短视频参与创作。</span>
+            </p>
+            <p class="text-primary text-sm font-medium mt-3">点击进入详情 →</p>
+          </a>
+          <a href="campus.html" class="experience-card card-hover bg-white rounded-3xl border-2 border-primary/30 p-6 shadow-pink hover:border-primary hover:shadow-pink-lg transition-all duration-300 block text-left">
+            <h3 class="text-lg font-bold text-primary mb-4 inline-flex items-center gap-2">
+              <span class="card-icon">🌟</span>校园经历
+            </h3>
+            <p class="text-textMain font-medium mb-1">华为 MemoSpace 产品项目 · 融媒体中心</p>
+            <p class="text-textSub text-sm mb-2 space-y-1">
+              <span class="block">国家二等奖；</span>
+              <span class="block">音视频与多媒体制作部</span>
+            </p>
+            <p class="text-textSub text-sm">策划案/新闻稿 30+ 篇，视频作品 20+ 部。</p>
+            <p class="text-primary text-sm font-medium mt-3">点击进入详情 →</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 4. 竞赛作品板块 ========== -->
+    <section id="competition" class="py-16 md:py-20 bg-white scroll-mt-20 relative">
+      <div class="section-cutout-wrap-cutout2 cutout-deco-wrap hidden lg:block">
+        <span class="cutout-deco cutout-deco-1" aria-hidden="true">✦</span>
+        <span class="cutout-deco cutout-deco-2" aria-hidden="true">♥</span>
+        <span class="cutout-deco cutout-deco-3" aria-hidden="true">✦</span>
+        <img src="assets/images/cutout-2.png" alt="" class="section-cutout" onerror="this.style.display='none'">
+      </div>
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="section-title text-2xl sm:text-3xl font-bold text-primary text-center mb-2 inline-flex items-center justify-center gap-2">
+          <span class="section-icon icon-bounce">🏆</span>
+          竞赛作品：力学笃行
+        </h2>
+        <div class="section-line mx-auto mb-12 md:mb-16"></div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+          <!-- 作品卡片 1：华为 MemoSpace（替换 6 张图：huawei-1.jpg～huawei-6.jpg） -->
+          <article class="work-card card-hover rounded-3xl border-2 border-primary/30 bg-bgLight p-6 cursor-pointer hover:border-primary hover:scale-[1.03] hover:shadow-pink-lg transition-all duration-300 group relative" data-modal="modal-competition-1" data-tooltip="点击展开详情">
+            <span class="work-card-hint">点击查看详情</span>
+            <h3 class="text-lg font-semibold text-primary mb-2">华为 MemoSpace 产品项目</h3>
+            <p class="text-primary font-medium text-sm mb-3">全国高校商业精英挑战赛 国家二等奖</p>
+            <p class="text-textSub text-sm mb-3">全流程产品营销设计与视觉传播落地，独立完成展位全链路设计。</p>
+            <div class="grid grid-cols-3 gap-1.5 huawei-card-gallery">
+              <img src="assets/images/huawei-1.jpg" alt="华为项目图1" class="img-enlarge w-full h-full object-cover rounded-lg cursor-pointer hover:ring-2 hover:ring-primary" onerror="this.style.display='none'">
+              <img src="assets/images/huawei-2.jpg" alt="华为项目图2" class="img-enlarge w-full h-full object-cover rounded-lg cursor-pointer hover:ring-2 hover:ring-primary" onerror="this.style.display='none'">
+              <img src="assets/images/huawei-3.jpg" alt="华为项目图3" class="img-enlarge w-full h-full object-cover rounded-lg cursor-pointer hover:ring-2 hover:ring-primary" onerror="this.style.display='none'">
+              <img src="assets/images/huawei-4.jpg" alt="华为项目图4" class="img-enlarge w-full h-full object-cover rounded-lg cursor-pointer hover:ring-2 hover:ring-primary" onerror="this.style.display='none'">
+              <img src="assets/images/huawei-5.jpg" alt="华为项目图5" class="img-enlarge w-full h-full object-cover rounded-lg cursor-pointer hover:ring-2 hover:ring-primary" onerror="this.style.display='none'">
+              <img src="assets/images/huawei-6.jpg" alt="华为项目图6" class="img-enlarge w-full h-full object-cover rounded-lg cursor-pointer hover:ring-2 hover:ring-primary" onerror="this.style.display='none'">
+            </div>
+            <p class="text-textSub text-xs mt-3 text-center">点击查看完整介绍与 6 张作品图</p>
+          </article>
+          <!-- 作品卡片 2：春夏防晒（替换 1 张图：sunscreen-1.jpg） -->
+          <article class="work-card card-hover rounded-3xl border-2 border-primary/30 bg-bgLight p-6 cursor-pointer hover:border-primary hover:scale-[1.03] hover:shadow-pink-lg transition-all duration-300 group relative" data-modal="modal-competition-2" data-tooltip="点击展开详情">
+            <span class="work-card-hint">点击查看详情</span>
+            <h3 class="text-lg font-semibold text-primary mb-2">春夏全场景防晒系列创意营销策划</h3>
+            <p class="text-primary font-medium text-sm mb-3">第十届中国大学生公共关系策划创业大赛 优秀奖</p>
+            <div class="aspect-video bg-bgMid rounded-2xl overflow-hidden mb-4 flex items-center justify-center">
+              <img src="assets/images/sunscreen-1.jpg" alt="春夏防晒策划" class="w-full h-full object-cover" onerror="this.parentElement.classList.add('flex'); this.parentElement.innerHTML='<span class=\'text-textSub text-sm\'>替换：sunscreen-1.jpg</span>';">
+            </div>
+            <p class="text-textSub text-xs">1 主题 + 5 大模块线下活动策划</p>
+          </article>
+          <!-- 作品卡片 3：安徽大学赴绩溪县家朋乡文旅宣传实践 -->
+          <article class="work-card card-hover rounded-3xl border-2 border-primary/30 bg-bgLight p-6 cursor-pointer hover:border-primary hover:scale-[1.03] hover:shadow-pink-lg transition-all duration-300 lg:col-span-2 group relative" data-modal="modal-competition-3" data-tooltip="点击查看视频与详情">
+            <span class="work-card-hint">点击查看视频与详情</span>
+            <h3 class="text-lg font-semibold text-primary mb-2">安徽大学赴宣城市绩溪县家朋乡文旅宣传实践</h3>
+            <p class="text-primary font-medium text-sm mb-3">挑战杯红色专项赛 省级一等奖 · 入选「大我青春」优秀作品展</p>
+            <p class="text-textSub text-sm mb-4">三下乡农旅融合实践；核心职责：宣传策划执行、答辩主讲。</p>
+            <!-- 【替换：许家朋视频封面 competition-xujia.jpg；点击打开弹窗可播放 assets/videos/competition-xujia.mp4】 -->
+            <div class="aspect-video bg-bgMid rounded-2xl overflow-hidden mb-4 max-w-2xl flex items-center justify-center relative">
+              <img src="assets/images/competition-xujia.jpg" alt="许家朋烈士纪念碑园视频" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling?.classList.remove('hidden');">
+              <span class="hidden text-textSub text-sm text-center p-4">替换：competition-xujia.jpg</span>
+              <span class="absolute inset-0 flex items-center justify-center bg-black/30 rounded-2xl pointer-events-none"><span class="text-white text-sm font-medium">点击查看完整视频与实践介绍</span></span>
+            </div>
+            <p class="text-textSub text-xs">实践成果：优秀团队、优秀调研报告、研究报告 13000+ 字</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 5. 实习作品板块 ========== -->
+    <section id="internship" class="section-pink py-16 md:py-20 scroll-mt-20 relative">
+      <div class="section-cutout-wrap-cutout3 cutout-deco-wrap hidden lg:block">
+        <span class="cutout-deco cutout-deco-1" aria-hidden="true">✦</span>
+        <span class="cutout-deco cutout-deco-2" aria-hidden="true">♥</span>
+        <span class="cutout-deco cutout-deco-3" aria-hidden="true">✦</span>
+        <img src="assets/images/cutout-3.png" alt="" class="section-cutout cutout-stroke-white" onerror="this.style.display='none'">
+      </div>
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="section-title text-2xl sm:text-3xl font-bold text-primary text-center mb-2 inline-flex items-center justify-center gap-2">
+          <span class="section-icon icon-bounce">🎬</span>
+          实习作品：学以致用
+        </h2>
+        <div class="section-line mx-auto mb-12 md:mb-16"></div>
+        <p class="text-textSub text-center mb-10 max-w-2xl mx-auto">农夫山泉 — 安徽大区市场部（短视频运营）</p>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
+          <!-- 优秀员工系列（替换 4 张图：employee-1～4.jpg） -->
+          <article class="card-hover rounded-3xl border-2 border-primary/30 bg-white p-6 hover:border-primary hover:shadow-pink-lg transition-all duration-300">
+            <h3 class="text-lg font-semibold text-primary mb-2">优秀员工系列</h3>
+            <p class="text-textSub text-xs mb-3"><strong class="text-textMain">采编背景：</strong>进行内部员工激励，树立榜样，进行企业文化建设。</p>
+            <div class="grid grid-cols-2 gap-2 text-center mb-4">
+              <div class="bg-textMain/10 rounded-xl py-2 px-2"><p class="text-textMain text-xs font-medium">视频剪辑</p></div>
+              <div class="bg-textMain/10 rounded-xl py-2 px-2"><p class="text-textMain text-xs font-medium">文案编辑</p></div>
+            </div>
+            <div class="grid grid-cols-4 gap-2 mb-2">
+              <img src="assets/images/employee-1.jpg" alt="" class="w-full h-auto object-contain rounded-xl max-h-36" onerror="this.style.display='none'">
+              <img src="assets/images/employee-2.jpg" alt="" class="w-full h-auto object-contain rounded-xl max-h-36" onerror="this.style.display='none'">
+              <img src="assets/images/employee-3.jpg" alt="" class="w-full h-auto object-contain rounded-xl max-h-36" onerror="this.style.display='none'">
+              <img src="assets/images/employee-4.jpg" alt="" class="w-full h-auto object-contain rounded-xl max-h-36" onerror="this.style.display='none'">
+            </div>
+            <p class="text-textSub text-sm text-center">微信视频号（ID：翻滚的勇敢）</p>
+          </article>
+          <!-- 东方树叶万能配系列（替换 4 张图：dongfang-1～4.jpg） -->
+          <article class="card-hover rounded-3xl border-2 border-primary/30 bg-white p-6 hover:border-primary hover:shadow-pink-lg transition-all duration-300">
+            <h3 class="text-lg font-semibold text-primary mb-2">东方树叶「万能配」系列</h3>
+            <p class="text-textSub text-xs mb-3"><strong class="text-textMain">采编背景：</strong>结合当下热点「DIY 饮料」，基于夏季战略主推东方树叶茶饮，创意产出「东方树叶万能配」系列短视频。</p>
+            <div class="grid grid-cols-2 gap-2 text-center mb-4">
+              <div class="bg-bgLight rounded-xl py-2 px-2"><p class="text-textSub text-xs font-medium">选题策划</p></div>
+              <div class="bg-bgLight rounded-xl py-2 px-2"><p class="text-textSub text-xs font-medium">素材拍摄</p></div>
+              <div class="bg-bgLight rounded-xl py-2 px-2"><p class="text-textSub text-xs font-medium">视频剪辑</p></div>
+              <div class="bg-bgLight rounded-xl py-2 px-2"><p class="text-textSub text-xs font-medium">文案编辑</p></div>
+            </div>
+            <div class="grid grid-cols-4 gap-2 mb-2">
+              <img src="assets/images/dongfang-1.jpg" alt="" class="w-full h-auto object-contain rounded-xl max-h-36" onerror="this.style.display='none'">
+              <img src="assets/images/dongfang-2.jpg" alt="" class="w-full h-auto object-contain rounded-xl max-h-36" onerror="this.style.display='none'">
+              <img src="assets/images/dongfang-3.jpg" alt="" class="w-full h-auto object-contain rounded-xl max-h-36" onerror="this.style.display='none'">
+              <img src="assets/images/dongfang-4.jpg" alt="" class="w-full h-auto object-contain rounded-xl max-h-36" onerror="this.style.display='none'">
+            </div>
+            <p class="text-textSub text-sm text-center">微信视频号（ID：NF.SPRING-安徽）</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 6. 其他作品板块 ========== -->
+    <section id="others" class="py-16 md:py-20 bg-white scroll-mt-20 relative">
+      <div class="section-cutout-wrap-cutout4 cutout-deco-wrap hidden lg:block">
+        <span class="cutout-deco cutout-deco-1" aria-hidden="true">✦</span>
+        <span class="cutout-deco cutout-deco-2" aria-hidden="true">♥</span>
+        <span class="cutout-deco cutout-deco-3" aria-hidden="true">✦</span>
+        <img src="assets/images/cutout-4.png" alt="" class="section-cutout cutout-stroke-lightpink" onerror="this.style.display='none'">
+      </div>
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="section-title text-2xl sm:text-3xl font-bold text-primary text-center mb-2 inline-flex items-center justify-center gap-2">
+          <span class="section-icon icon-bounce">📷</span>
+          其他作品：履践致远
+        </h2>
+        <div class="section-line mx-auto mb-12 md:mb-16"></div>
+
+        <!-- 摄影作品（仅保留推文长图） -->
+        <div class="mb-16">
+          <h3 class="text-xl font-semibold text-primary mb-4">摄影作品</h3>
+          <p class="text-textSub text-sm mb-4">人文纪实专题摄影作品。从选题策划、摄影、文稿撰写、排版均个人独立完成。时值 B 站纪录片《但是还有书籍》爆火，关于书籍的讨论变得激烈起来。该作品则聚焦于合肥老书店的故事，探寻当下老书店的记忆价值与生存星轨。</p>
+          <p class="text-textMain font-semibold mb-2 w-full text-center">推文长图</p>
+          <div class="photo-long-wrap rounded-2xl border-2 border-primary/20 bg-bgLight overflow-hidden shadow-pink w-full max-w-2xl mx-auto">
+            <div class="photo-long-scroll max-h-80 overflow-y-auto overflow-x-hidden overscroll-behavior-contain" id="photo-long-scroll">
+              <img src="assets/images/photo-bookstore-long.jpg" alt="推文长图" class="w-full h-auto block rounded-b-2xl" onerror="this.style.display='none'">
+            </div>
+            <button type="button" id="photo-long-toggle" class="w-full py-2 text-primary text-sm font-medium hover:bg-primarySoft transition rounded-b-2xl" aria-expanded="false">展开查看完整长图 ▼</button>
+          </div>
+        </div>
+
+        <!-- 通讯写作 -->
+        <div class="mb-16">
+          <h3 class="text-xl font-semibold text-primary mb-4">通讯写作</h3>
+          <p class="text-textSub text-sm mb-4"><strong class="text-textMain">工作经验：</strong>在学院团委下设部门工作 2 年，参与 30 余场主题团日活动的策划、执行，在活动策划、通讯写作方面经验丰富。</p>
+          <p class="text-textMain font-semibold mb-3">【部分文字作品展示】</p>
+          <div class="bg-bgLight rounded-2xl p-6 space-y-3">
+            <a href="https://sjc.ahu.edu.cn/2024/0510/c16784a339507/page.htm" target="_blank" rel="noopener" class="block text-textSub text-sm hover:text-primary transition">【国家安全 青春挺膺】新闻传播学院开展四月份主题团日教育</a>
+            <a href="https://sjc.ahu.edu.cn/2023/0614/c16784a310112/page.htm" target="_blank" rel="noopener" class="block text-textSub text-sm hover:text-primary transition">【传承五四精神薪火，谱写青春壮丽之歌】新闻传播学院开展五月主题团日教育</a>
+            <a href="https://sjc.ahu.edu.cn/2023/0710/c16784a311799/page.htm" target="_blank" rel="noopener" class="block text-textSub text-sm hover:text-primary transition">学院召开2023年暑期社会实践动员大会暨安全教育培训会</a>
+            <a href="https://sjc.ahu.edu.cn/2023/1018/c16784a319698/page.htm" target="_blank" rel="noopener" class="block text-textSub text-sm hover:text-primary transition">【争做时代有为青年】新闻传播学院开展九月份主题团日教育</a>
+            <a href="https://sjc.ahu.edu.cn/2023/0924/c16784a315947/page.htm" target="_blank" rel="noopener" class="block text-textSub text-sm hover:text-primary transition">学院举办2023年暑期社会实践答辩会</a>
+            <a href="https://sjc.ahu.edu.cn/2023/1220/c16784a326971/page.htm" target="_blank" rel="noopener" class="block text-textSub text-sm hover:text-primary transition">【红色根脉铸魂国防，谱写盛世奋斗华章】新闻传播学院开展十月份主题团日教育</a>
+            <a href="https://sjc.ahu.edu.cn/2023/1220/c16784a326972/page.htm" target="_blank" rel="noopener" class="block text-textSub text-sm hover:text-primary transition">【文化铸魂立理想，润物无声建强国】新闻传播学院开展十一月份主题团日教育</a>
+            <span class="block text-textSub text-sm italic">未完待续……</span>
+          </div>
+        </div>
+
+        <!-- 视频作品：人物短片 / 纪录片 / 社会实践 -->
+        <div>
+          <h3 class="text-xl font-semibold text-primary mb-6">视频作品</h3>
+          <div class="space-y-10">
+            <!-- 人物短片 -->
+            <div class="bg-bgLight rounded-3xl p-6 border-2 border-primary/20">
+              <h4 class="text-primary font-semibold mb-2">人物短片</h4>
+              <p class="text-textSub text-sm mb-4">短片分为三个单元，分别记录了三名来自不同专业的大学生对于现时代书籍相关问题的思考。从选题策划、拍摄、剪辑、后期制作等均有个人独立完成。</p>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4">
+                <img src="assets/images/video-person-1.jpg" alt="" class="w-full aspect-video object-cover rounded-xl" onerror="this.style.display='none'">
+                <img src="assets/images/video-person-2.jpg" alt="" class="w-full aspect-video object-cover rounded-xl" onerror="this.style.display='none'">
+                <img src="assets/images/video-person-3.jpg" alt="" class="w-full aspect-video object-cover rounded-xl" onerror="this.style.display='none'">
+                <img src="assets/images/video-person-4.jpg" alt="" class="w-full aspect-video object-cover rounded-xl" onerror="this.style.display='none'">
+              </div>
+              <a href="https://m.bilibili.com/video/BV1JmYKznE1B?vd_source=8921d9b675b8e6fbc9b0e3594900236a" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary text-white text-sm font-medium hover:bg-primaryLight transition">观看视频 →</a>
+            </div>
+            <!-- 纪录片作品 -->
+            <div class="bg-bgLight rounded-3xl p-6 border-2 border-primary/20">
+              <h4 class="text-primary font-semibold mb-4">纪录片作品</h4>
+              <p class="text-textSub text-sm mb-4">均为课程实践作品，团队合作产出。</p>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-4">
+                <div class="bg-white rounded-2xl p-4 border border-primary/20">
+                  <img src="assets/images/doc-1.jpg" alt="仰望期待" class="w-full aspect-video object-cover rounded-xl mb-3" onerror="this.style.display='none'">
+                  <p class="text-textSub text-xs mb-2">诞生在 2024 届毕业季，记录安大校内自由乐队「仰望期待」毕业之际的那些人、那些事，记录青春最好的模样。</p>
+                  <p class="text-textSub text-xs"><strong>主要职责：</strong>选题策划、素材拍摄</p>
+                </div>
+                <div class="bg-white rounded-2xl p-4 border border-primary/20">
+                  <img src="assets/images/doc-2.jpg" alt="花田时光里" class="w-full aspect-video object-cover rounded-xl mb-3" onerror="this.style.display='none'">
+                  <p class="text-textSub text-xs mb-2">聚焦传统文化与乡村振兴，择取合肥市六家畈村花田时光里民宿，以传统建筑为切入点，窥探创新活力。</p>
+                  <p class="text-textSub text-xs"><strong>主要职责：</strong>选题策划、素材拍摄、剪辑包装</p>
+                </div>
+                <div class="bg-white rounded-2xl p-4 border border-primary/20">
+                  <img src="assets/images/doc-3.jpg" alt="地下偶像" class="w-full aspect-video object-cover rounded-xl mb-3" onerror="this.style.display='none'">
+                  <p class="text-textSub text-xs mb-2">以地下偶像为主题，记录合肥本土偶像团体「狂想！天外剧团」，科普相关文化现象，用镜头诉说关于个人理想的热血故事。</p>
+                  <p class="text-textSub text-xs"><strong>主要职责：</strong>选题策划、素材拍摄、剪辑包装</p>
+                </div>
+              </div>
+              <a href="https://m.bilibili.com/space/3536995452192830?spm_id_from=333.788.upinfo.head.click" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary text-white text-sm font-medium hover:bg-primaryLight transition">团队哔哩哔哩主页 →</a>
+            </div>
+            <!-- 社会实践作品 -->
+            <div class="bg-bgLight rounded-3xl p-6 border-2 border-primary/20">
+              <h4 class="text-primary font-semibold mb-2">社会实践作品</h4>
+              <p class="text-textSub text-sm mb-6"><strong>项目介绍：</strong>隶属学校与地方政府合作项目，团队前往泾县月亮湾村进行媒介田野融合实践，对「村咖」进行了调研与宣传。<br><strong>主要参与：</strong>视频剪辑包装、参与深度报道写作。</p>
+              <div class="space-y-8">
+                <div>
+                  <p class="text-textMain font-semibold mb-3">【航拍宣传】</p>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                    <img src="assets/images/social-1.jpg" alt="" class="w-full h-auto object-contain rounded-xl max-h-72" onerror="this.style.display='none'">
+                    <img src="assets/images/social-2.jpg" alt="" class="w-full h-auto object-contain rounded-xl max-h-72" onerror="this.style.display='none'">
+                  </div>
+                  <a href="https://view.inews.qq.com/k/20250414V085XC00?web_channel=wap&no-redirect=1" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary text-white text-sm font-medium hover:bg-primaryLight transition shadow-pink">跳转查看报道 →</a>
+                </div>
+                <div>
+                  <p class="text-textMain font-semibold mb-2">【深度报道】</p>
+                  <p class="text-textMain text-lg sm:text-xl font-semibold mb-4">【行走田野 发现安徽 媒介融合田野实践】80后「逆流青年」把瀑布融进咖啡</p>
+                  <a href="https://app.ahnews.com.cn/displayTemplate/news/newsDetail/4774/1415812.html?isShare=true&xyt=1744635516423" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary text-white text-sm font-medium hover:bg-primaryLight transition shadow-pink">跳转至作品发布端 →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 7. 页脚 ========== -->
+    <footer class="footer-pink py-12 md:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <p class="text-textMain text-sm font-medium mb-2">班文杰 广播电视学个人作品集</p>
+        <p class="text-textSub text-sm mb-4">所有作品均为原创/团队合作署名作品</p>
+        <p class="text-sm mb-4">
+          手机 <a href="tel:18792108696" class="link-pink hover:underline font-medium icon-hover-bounce">18792108696</a> · 邮箱 <a href="mailto:b2154924854@163.com" class="link-pink hover:underline font-medium icon-hover-bounce">b2154924854@163.com</a>
+        </p>
+        <p class="text-textSub text-sm mb-3">感谢观看，期待交流</p>
+        <button type="button" id="footer-heart-btn" class="footer-heart-btn text-3xl focus:outline-none transition-transform hover:scale-125 active:scale-95" aria-label="点赞">♥</button>
+        <p id="footer-heart-msg" class="text-primary text-sm font-medium mt-2 min-h-[1.5rem] opacity-0 transition-opacity duration-300">谢谢你的喜欢～</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- 回到顶部按钮 -->
+  <button type="button" id="back-to-top" class="back-to-top fixed bottom-8 right-8 z-40 w-12 h-12 rounded-2xl bg-primary text-white shadow-pink-lg flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 hover:scale-110 hover:bg-primaryLight focus:outline-none" aria-label="回到顶部">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+  </button>
+
+  <!-- ========== 竞赛作品详情弹窗：华为 MemoSpace（卡片式，6 张图） ========== -->
+  <div id="modal-competition-1" class="modal fixed inset-0 z-[100] hidden" aria-hidden="true">
+    <div class="modal-backdrop absolute inset-0 bg-black/50 backdrop-blur-sm" data-close="modal-competition-1"></div>
+    <div class="modal-content modal-pop absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] max-w-3xl max-h-[90vh] overflow-y-auto bg-white rounded-3xl shadow-pink-lg border-2 border-primary/20 p-6">
+      <button type="button" class="modal-close absolute top-4 right-4 w-12 h-12 flex items-center justify-center rounded-2xl text-primary hover:bg-primarySoft transition text-2xl" aria-label="关闭">×</button>
+      <h3 class="text-xl font-semibold text-primary mb-1">HUAWEI MEMOSPACE 产品项目</h3>
+      <p class="text-primary font-medium text-sm mb-4">全国高校商业精英挑战赛国际贸易竞赛（国际贸易业务模拟赛道）・<strong>国家二等奖</strong></p>
+      <p class="text-textSub text-sm mb-4">全国 <strong class="text-primary">181</strong> 所高校 <strong class="text-primary">389</strong> 支队伍参赛，以国际贸易业务为核心的跨专业企业模拟实训项目，聚焦华为 MemoSpace 产品海外参展商业化落地，负责全流程产品营销设计与视觉传播落地。</p>
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-4" id="huawei-modal-gallery">
+        <img src="assets/images/huawei-1.jpg" alt="华为项目图1" class="img-enlarge w-full aspect-video object-cover rounded-xl cursor-pointer hover:ring-2 hover:ring-primary transition" onerror="this.style.display='none'">
+        <img src="assets/images/huawei-2.jpg" alt="华为项目图2" class="img-enlarge w-full aspect-video object-cover rounded-xl cursor-pointer hover:ring-2 hover:ring-primary transition" onerror="this.style.display='none'">
+        <img src="assets/images/huawei-3.jpg" alt="华为项目图3" class="img-enlarge w-full aspect-video object-cover rounded-xl cursor-pointer hover:ring-2 hover:ring-primary transition" onerror="this.style.display='none'">
+        <img src="assets/images/huawei-4.jpg" alt="华为项目图4" class="img-enlarge w-full aspect-video object-cover rounded-xl cursor-pointer hover:ring-2 hover:ring-primary transition" onerror="this.style.display='none'">
+        <img src="assets/images/huawei-5.jpg" alt="华为项目图5" class="img-enlarge w-full aspect-video object-cover rounded-xl cursor-pointer hover:ring-2 hover:ring-primary transition" onerror="this.style.display='none'">
+        <img src="assets/images/huawei-6.jpg" alt="华为项目图6" class="img-enlarge w-full aspect-video object-cover rounded-xl cursor-pointer hover:ring-2 hover:ring-primary transition" onerror="this.style.display='none'">
+      </div>
+      <div class="bg-bgLight rounded-2xl p-4 mb-4">
+        <h4 class="text-primary font-semibold mb-2">核心工作</h4>
+        <ul class="text-textSub text-sm space-y-1 list-disc list-inside">
+          <li>深挖海外参展商高效获取产品价值的核心需求，拆解产品数据安全、智能存储等核心卖点，打造一体化视觉与空间体验设计体系</li>
+          <li>独立完成展位全链路设计：含背景板、宣传册、名片等物料视觉设计，及展位硬/软包装布局、原型制作、采购安装全流程落地</li>
+          <li>围绕参展商逛展动线，打造「视觉吸引 - 信息获取 - 深度洽谈」展位体验闭环，强化展位互动性与商业洽谈转化效率</li>
+        </ul>
+      </div>
+      <div class="bg-bgLight rounded-2xl p-4">
+        <h4 class="text-primary font-semibold mb-2">项目成果</h4>
+        <ul class="text-textSub text-sm space-y-1">
+          <li>展会现场 <strong class="text-primary">3</strong> 小时吸引 <strong class="text-primary">3+</strong> 参展商主动洽谈，实现产品商业价值初步转化</li>
+          <li>凭借贴合场景的体验设计与商业落地效果，助力团队斩获赛事<strong class="text-primary">国家二等奖</strong></li>
+          <li>融合视觉传播与产品思维，提升整合营销传播、跨专业团队协作及设计落地能力</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <!-- ========== 竞赛作品详情弹窗：春夏防晒（卡片式） ========== -->
+  <div id="modal-competition-2" class="modal fixed inset-0 z-[100] hidden" aria-hidden="true">
+    <div class="modal-backdrop absolute inset-0 bg-black/50 backdrop-blur-sm" data-close="modal-competition-2"></div>
+    <div class="modal-content modal-pop absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] max-w-2xl max-h-[90vh] overflow-y-auto bg-white rounded-3xl shadow-pink-lg border-2 border-primary/20 p-6">
+      <button type="button" class="modal-close absolute top-4 right-4 w-12 h-12 flex items-center justify-center rounded-2xl text-primary hover:bg-primarySoft transition text-2xl" aria-label="关闭">×</button>
+      <h3 class="text-xl font-semibold text-primary mb-2">春夏全场景防晒系列创意营销策划</h3>
+      <p class="text-primary font-medium text-sm mb-4">第十届中国大学生公共关系策划创业大赛 优秀奖</p>
+      <img src="assets/images/sunscreen-1.jpg" alt="春夏防晒" class="w-full rounded-2xl mb-4" onerror="this.style.display='none'">
+      <h4 class="text-textMain font-semibold mt-4 mb-2">项目简介</h4>
+      <p class="text-textSub text-sm mb-4">随着消费者对防晒需求的不断升级，防晒市场呈现出年轻化、多元化、细分化的趋势。本项目通过 2—3 个细分场景及细分人群的深度种草方案，以及不少于 1 个创意事件，完成春夏品牌「509 防晒乳」的种草与影响力提升。</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+        <div class="bg-bgLight rounded-2xl p-4">
+          <h4 class="text-primary font-semibold mb-2">作品亮点</h4>
+          <p class="text-textSub text-sm">AI 赋能全流程，人机协同释放最大效能。</p>
+        </div>
+        <div class="bg-bgLight rounded-2xl p-4">
+          <h4 class="text-primary font-semibold mb-2">作品亮点</h4>
+          <p class="text-textSub text-sm">线上线下整合营销活动，公关策划与品牌宣传结合。</p>
+        </div>
+      </div>
+      <div class="bg-bgLight rounded-2xl p-4">
+        <h4 class="text-primary font-semibold mb-2">主要职责</h4>
+        <p class="text-textSub text-sm mb-2">1 个主题——<strong>全场景防晒·热力开跑</strong></p>
+        <p class="text-textSub text-sm mb-1">5 大模块：</p>
+        <ul class="text-textSub text-sm list-disc list-inside space-y-0.5">
+          <li>线上预热宣传</li>
+          <li>快闪店</li>
+          <li>艺术打卡装置</li>
+          <li>套圈活动</li>
+          <li>饮用水品牌联名</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <!-- ========== 竞赛作品详情弹窗：安徽大学赴绩溪县家朋乡文旅宣传实践 ========== -->
+  <div id="modal-competition-3" class="modal fixed inset-0 z-[100] hidden" aria-hidden="true">
+    <div class="modal-backdrop absolute inset-0 bg-black/50 backdrop-blur-sm" data-close="modal-competition-3"></div>
+    <div class="modal-content modal-pop absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] max-w-2xl max-h-[90vh] overflow-y-auto bg-white rounded-3xl shadow-pink-lg border-2 border-primary/20 p-6">
+      <button type="button" class="modal-close absolute top-4 right-4 w-12 h-12 flex items-center justify-center rounded-2xl text-primary hover:bg-primarySoft transition text-2xl" aria-label="关闭">×</button>
+      <h3 class="text-xl font-semibold text-primary mb-2">安徽大学赴宣城市绩溪县家朋乡文旅宣传实践</h3>
+      <p class="text-primary font-medium text-sm mb-4">第十八届「挑战杯」红色专项赛 省级一等奖 · 入选中国大学生在线「大我青春」优秀作品展</p>
+      <video src="assets/videos/competition-xujia.mp4" class="w-full rounded-2xl mb-4" controls playsinline preload="metadata"></video>
+      <h4 class="text-textMain font-semibold mt-4 mb-2">实践背景</h4>
+      <p class="text-textSub text-sm mb-4">2023 年全国大学生「三下乡」安徽大学与地方政府合作项目。</p>
+      <h4 class="text-textMain font-semibold mt-4 mb-2">实践内容</h4>
+      <p class="text-textSub text-sm mb-4">以实地考察、调研分析、媒体宣传等多种形式，挖掘当地文化旅游资源的独特价值和潜力，提出「农旅融合」发展的新模式、新路径。</p>
+      <h4 class="text-textMain font-semibold mt-4 mb-2">主要职责</h4>
+      <p class="text-textSub text-sm mb-4">组织开展宣传策划并执行，省级及以上新闻媒体宣传报道共 9 次，校园官方媒体报道 3 次。答辩主讲人，团队获得重点团队答辩会一等奖。</p>
+      <h4 class="text-textMain font-semibold mt-4 mb-2">实践成果</h4>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="bg-bgLight rounded-2xl p-4"><p class="text-textSub text-sm">2023 年安徽大学社会实践「优秀团队」「优秀调研报告」</p></div>
+        <div class="bg-bgLight rounded-2xl p-4"><p class="text-textSub text-sm">研究报告字数 <strong class="text-primary">13000+</strong>，收到当地团委认可信</p></div>
+        <div class="bg-bgLight rounded-2xl p-4"><p class="text-textSub text-sm">调研作品获得第十八届「挑战杯」红色专项赛<strong class="text-primary">省级一等奖</strong></p></div>
+        <div class="bg-bgLight rounded-2xl p-4"><p class="text-textSub text-sm">入选中国大学生在线「大我青春」优秀作品展</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 视频播放弹窗 ========== -->
+  <div id="video-modal" class="modal fixed inset-0 z-[100] hidden" aria-hidden="true">
+    <div class="modal-backdrop absolute inset-0 bg-black/80 backdrop-blur-sm" data-close="video-modal"></div>
+    <div class="modal-content modal-pop absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[95%] max-w-4xl rounded-3xl overflow-hidden border-2 border-primary/20 shadow-pink-lg">
+      <button type="button" class="video-modal-close absolute -top-12 right-0 w-12 h-12 flex items-center justify-center text-white hover:text-primary transition text-2xl rounded-2xl hover:bg-white/20" aria-label="关闭">×</button>
+      <video id="modal-video" class="w-full rounded-b-3xl" controls playsinline></video>
+    </div>
+  </div>
+
+  <!-- ========== 图片放大弹窗（摄影作品，可扩展左右切换） ========== -->
+  <div id="image-modal" class="modal fixed inset-0 z-[100] hidden" aria-hidden="true">
+    <div class="modal-backdrop absolute inset-0 bg-black/80 backdrop-blur-sm" data-close="image-modal"></div>
+    <button type="button" class="image-modal-close absolute top-4 right-4 z-10 w-12 h-12 flex items-center justify-center rounded-2xl bg-white/95 text-primary hover:bg-primarySoft text-2xl min-w-[48px] min-h-[48px] transition" aria-label="关闭">×</button>
+    <div class="modal-content modal-pop absolute inset-4 md:inset-8 flex items-center justify-center">
+      <img id="image-modal-img" src="" alt="大图" class="max-w-full max-h-full object-contain rounded-2xl shadow-pink-lg">
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
