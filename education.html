@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>教育背景 | 班文杰 个人作品集</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { primary: '#EC4899', primaryLight: '#F472B6', primarySoft: '#FBCFE8', bgLight: '#FDF2F8', bgMid: '#FCE7F3', textMain: '#4A044E', textSub: '#831843' } } } }
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+</head>
+<body class="bg-pink-gradient text-textMain antialiased overflow-x-hidden">
+  <header id="header" class="fixed top-0 left-0 right-0 z-50 scrolled">
+    <nav class="max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <a href="index.html" class="nav-brand text-primary font-bold text-lg nav-font-fancy">您好，很高兴您的到来</a>
+        <ul class="hidden md:flex items-center gap-1 flex-wrap justify-end">
+          <li><a href="index.html#hero" class="nav-link px-3 py-2 rounded-full text-textMain hover:text-primary hover:bg-primarySoft transition-all inline-flex items-center gap-1.5"><span>🏠</span><span class="nav-font-fancy">个人主页</span></a></li>
+          <li class="nav-dropdown relative">
+            <button type="button" class="nav-exp-dropdown-btn nav-link px-3 py-2 rounded-full text-primary bg-primarySoft inline-flex items-center gap-1.5" aria-expanded="false" aria-haspopup="true"><span>📚</span><span class="nav-font-fancy">个人经历</span><svg class="w-4 h-4 ml-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+            <ul class="nav-dropdown-menu absolute top-full left-0 mt-1 py-2 bg-white rounded-2xl border-2 border-primary/20 shadow-pink-lg min-w-[180px] z-50 hidden">
+              <li><a href="education.html" class="block px-4 py-2.5 text-primary bg-primarySoft/30 rounded-xl mx-1 text-sm font-medium">🎓 教育背景</a></li>
+              <li><a href="internship-exp.html" class="block px-4 py-2.5 text-textMain hover:bg-primarySoft hover:text-primary rounded-xl mx-1 text-sm">💼 实习经历</a></li>
+              <li><a href="campus.html" class="block px-4 py-2.5 text-textMain hover:bg-primarySoft hover:text-primary rounded-xl mx-1 text-sm">🌟 校园经历</a></li>
+            </ul>
+          </li>
+          <li><a href="index.html#competition" class="nav-link px-3 py-2 rounded-full text-textMain hover:text-primary hover:bg-primarySoft transition-all inline-flex items-center gap-1.5"><span>🏆</span><span class="nav-font-fancy">竞赛作品</span></a></li>
+          <li><a href="index.html#internship" class="nav-link px-3 py-2 rounded-full text-textMain hover:text-primary hover:bg-primarySoft transition-all inline-flex items-center gap-1.5"><span>🎬</span><span class="nav-font-fancy">实习作品</span></a></li>
+          <li><a href="index.html#others" class="nav-link px-3 py-2 rounded-full text-textMain hover:text-primary hover:bg-primarySoft transition-all inline-flex items-center gap-1.5"><span>📷</span><span class="nav-font-fancy">其他作品</span></a></li>
+        </ul>
+        <a href="index.html#experience" class="md:hidden text-primary font-medium">返回首页</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="pt-28 pb-16 px-4 sm:px-6">
+    <div class="max-w-4xl mx-auto">
+      <h1 class="text-3xl sm:text-4xl font-bold text-primary text-center mb-4 inline-flex items-center justify-center gap-2 w-full">
+        <span class="section-icon">🎓</span>
+        <span class="nav-font-fancy">教育背景</span>
+      </h1>
+      <div class="section-line mx-auto mb-12"></div>
+
+      <div class="flex flex-col lg:flex-row gap-8 items-start">
+        <!-- 左侧：学校信息 + 课程列表（不规则卡片） -->
+        <div class="flex-1 space-y-6">
+          <div class="bg-white/90 rounded-3xl border-2 border-primary/30 p-6 shadow-pink">
+            <p class="text-textMain font-bold text-lg mb-1">安徽大学</p>
+            <p class="text-textSub font-medium mb-1">新闻传播学院 | 2022级广播电视学 | 本科</p>
+            <p class="text-textSub text-sm">2022年9月 — 2026年6月</p>
+          </div>
+          <div class="bg-white/90 rounded-3xl border-2 border-primary/30 p-6 shadow-pink">
+            <h2 class="text-primary font-semibold mb-4">相关课程与成绩</h2>
+            <ul class="text-textSub text-sm space-y-1.5">
+              <li>影视语言 <span class="text-primary font-semibold">95</span></li>
+              <li>数字音频创作（实验） <span class="text-primary font-semibold">95</span></li>
+              <li>广告学概论 <span class="text-primary font-semibold">94</span></li>
+              <li>电视节目类型与策划 <span class="text-primary font-semibold">94</span></li>
+              <li>新闻学概论 <span class="text-primary font-semibold">94</span></li>
+              <li>PYTHON 应用基础 <span class="text-primary font-semibold">94</span></li>
+              <li>音乐视野 <span class="text-primary font-semibold">94</span></li>
+              <li>电视非线性编辑 <span class="text-primary font-semibold">93</span></li>
+              <li>电视非线性编辑（实验） <span class="text-primary font-semibold">93</span></li>
+              <li>音乐鉴赏 <span class="text-primary font-semibold">93</span></li>
+              <li>新闻采访 <span class="text-primary font-semibold">92</span></li>
+              <li>视听融媒体实务 <span class="text-primary font-semibold">92</span></li>
+              <li>广播电视史 <span class="text-primary font-semibold">91</span></li>
+              <li>电视画面编辑（实验） <span class="text-primary font-semibold">91</span></li>
+              <li>外国文学作品鉴赏 <span class="text-primary font-semibold">91</span></li>
+              <li>播音与主持 <span class="text-primary font-semibold">91</span></li>
+              <li>传播学理论 <span class="text-primary font-semibold">90</span></li>
+              <li>图片摄影创作 <span class="text-primary font-semibold">90</span></li>
+              <li>图片摄影创作（实验） <span class="text-primary font-semibold">90</span></li>
+              <li>电视画面编辑 <span class="text-primary font-semibold">90</span></li>
+              <li>中国文学作品鉴赏（下） <span class="text-primary font-semibold">90</span></li>
+              <li>广告策划与创意 <span class="text-primary font-semibold">90</span></li>
+              <li>电视采访 <span class="text-primary font-semibold">90</span></li>
+              <li>声音艺术及技术应用 <span class="text-primary font-semibold">90</span></li>
+            </ul>
+          </div>
+        </div>
+        <!-- 右侧：人物抠像（图2/3/4 可任选嵌入） -->
+        <div class="hidden lg:block flex-shrink-0 w-56 self-end">
+          <img src="assets/images/cutout-2.png" alt="" class="w-full object-contain object-bottom" onerror="this.style.display='none'">
+        </div>
+      </div>
+
+      <p class="mt-8 text-center"><a href="index.html#experience" class="text-primary font-medium hover:underline">← 返回个人经历</a></p>
+    </div>
+  </main>
+
+  <script src="js/script.js"></script>
+  <footer class="footer-pink py-8 text-center mt-12">
+    <p class="text-textMain text-sm font-medium">班文杰 广播电视学个人作品集</p>
+    <p class="text-sm mt-2">手机 <a href="tel:18792108696" class="text-primary hover:underline">18792108696</a> · 邮箱 <a href="mailto:b2154924854@163.com" class="text-primary hover:underline">b2154924854@163.com</a></p>
+  </footer>
+</body>
+</html>
